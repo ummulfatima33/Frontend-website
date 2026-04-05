@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ResumeAI — AI Resume Builder | Smart Templates & Premium Designs</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        h1, h2, .serif { font-family: 'Playfair Display', serif; }
+        body { background: #FCFCFD; overflow-x: hidden; }
+        .gradient-bg { background: radial-gradient(circle at 10% 20%, rgba(79, 70, 229, 0.03) 0%, rgba(147, 51, 234, 0.02) 100%); }
+        .glass-nav { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(0, 0, 0, 0.05); }
+        .btn-primary { transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1); box-shadow: 0 12px 24px -12px rgba(79, 70, 229, 0.35); }
+        .btn-primary:hover { transform: translateY(-2px); background-color: #4338ca; box-shadow: 0 20px 28px -12px rgba(79, 70, 229, 0.45); }
+        .feature-card, .pricing-card, .testimonial-card, .template-card { transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1); background: rgba(255,255,255,0.9); backdrop-filter: blur(2px); border: 1px solid rgba(255,255,255,0.6); }
+        .feature-card:hover, .pricing-card:hover, .template-card:hover { transform: translateY(-8px); box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(79,70,229,0.1); }
+        #preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #FCFCFD; z-index: 9999; display: flex; align-items: center; justify-content: center; transition: opacity 0.6s; }
+        .scroll-top { position: fixed; bottom: 2rem; right: 2rem; z-index: 50; opacity: 0; visibility: hidden; transition: all 0.3s; background: #1F2937; backdrop-filter: blur(8px); border-radius: 50%; }
+        .scroll-top.show { opacity: 1; visibility: visible; }
+        .faq-item { background: white; border-radius: 1.25rem; border: 1px solid #f0f0f0; transition: all 0.2s; }
+        .faq-question { cursor: pointer; padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: #111827; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1); padding: 0 1.5rem; color: #4B5563; line-height: 1.6; }
+        .faq-item.active .faq-answer { max-height: 250px; padding-bottom: 1.5rem; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); }
+        .builder-step { display: none; animation: fadeSlide 0.4s ease; }
+        .builder-step.active-step { display: block; }
+        @keyframes fadeSlide { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        input, textarea, select { transition: all 0.2s; border-color: #E5E7EB; }
+        input:focus, textarea:focus, select:focus { border-color: #4F46E5; box-shadow: 0 0 0 3px rgba(79,70,229,0.1); outline: none; }
+        .gradient-text { background: linear-gradient(135deg, #4F46E5 0%, #9333EA 100%); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .premium-badge { background: linear-gradient(135deg, #4F46E5, #9333EA); }
+        .ai-pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); } 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); } }
+    </style>
+</head>
+<body class="gradient-bg">
+
+<!-- PRELOADER -->
+<div id="preloader"><div class="flex flex-col items-center"><div class="w-14 h-14 border-3 border-indigo-100 border-t-indigo-600 rounded-full animate-spin"></div><p class="mt-5 text-indigo-700 font-medium tracking-wide">ResumeAI · Crafting excellence</p></div></div>
+
+<!-- SCROLL TOP -->
+<button id="scrollTopBtn" class="scroll-top text-white p-3 rounded-full shadow-xl hover:bg-indigo-700 transition"><i class="fas fa-arrow-up"></i></button>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 glass-nav shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex justify-between items-center">
+        <div class="text-2xl font-bold tracking-tight"><span class="gradient-text">ResumeAI</span></div>
+        <div class="hidden md:flex items-center space-x-10 text-gray-700 font-medium">
+            <a href="#features" class="hover:text-indigo-600 transition">Features</a>
+            <a href="#templates" class="hover:text-indigo-600 transition">Templates</a>
+            <a href="#pricing" class="hover:text-indigo-600 transition">Pricing</a>
+            <a href="#faq" class="hover:text-indigo-600 transition">FAQ</a>
+            <a href="#contact" class="hover:text-indigo-600 transition">Contact</a>
+        </div>
+        <div><a href="#pricing" class="btn-primary bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-md">Start Free</a></div>
+    </div>
+</nav>
+
+<main>
+    <!-- HERO SECTION -->
+    <section class="pt-28 md:pt-36 pb-20 px-6 md:px-10 max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row items-center gap-14">
+            <div class="flex-1 text-center lg:text-left" data-aos="fade-up" data-aos-duration="900">
+                <div class="inline-flex items-center gap-2 bg-indigo-50 rounded-full px-4 py-1.5 mb-6"><span class="text-indigo-700 text-sm font-medium">✨ AI-Powered Resume Builder</span></div>
+                <h1 class="text-5xl md:text-7xl font-bold leading-[1.2] tracking-tight text-gray-900 serif">Create <span class="gradient-text">Professional</span> Resumes with Intelligence</h1>
+                <p class="text-xl text-gray-500 mt-6 max-w-lg mx-auto lg:mx-0 leading-relaxed">ATS-optimized templates, AI writing assistance, and premium designs — land your dream job faster.</p>
+                <div class="flex flex-wrap gap-5 mt-10 justify-center lg:justify-start">
+                    <a href="#pricing" class="btn-primary bg-indigo-600 text-white px-8 py-3.5 rounded-xl font-semibold shadow-xl inline-flex items-center gap-2"><i class="fas fa-magic"></i> Start Free</a>
+                    <button id="demoVideoBtn" class="border border-gray-300 bg-white/60 backdrop-blur-sm text-gray-700 px-8 py-3.5 rounded-xl font-semibold inline-flex items-center gap-2 hover:bg-indigo-50 hover:border-indigo-300 transition"><i class="fas fa-play-circle text-indigo-500"></i> Watch Demo</button>
+                </div>
+            </div>
+            <div class="flex-1 relative" data-aos="fade-left" data-aos-duration="900">
+                <div class="absolute -inset-4 bg-indigo-100/30 rounded-3xl blur-2xl"></div>
+                <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&auto=format" alt="Resume creation" class="rounded-2xl shadow-2xl border border-white/50 relative z-10">
+            </div>
+        </div>
+    </section>
+
+    <!-- TEMPLATE GALLERY SECTION (Modern Template Images) -->
+    <section id="templates" class="py-20 px-6 md:px-10 max-w-7xl mx-auto">
+        <div class="text-center mb-14" data-aos="fade-up"><h2 class="text-4xl md:text-5xl font-bold serif">Choose Your <span class="gradient-text">Signature Style</span></h2><p class="text-gray-500 text-lg mt-3">Professionally designed templates for every career path</p></div>
+        <div class="grid md:grid-cols-4 gap-6">
+            <div class="template-card rounded-2xl overflow-hidden shadow-md cursor-pointer" data-template="modern"><img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=400&auto=format" class="w-full h-56 object-cover" alt="Modern Template"><div class="p-4 bg-white"><h3 class="font-bold text-lg">Modern Professional</h3><p class="text-sm text-gray-500">Clean, corporate, ATS-ready</p></div></div>
+            <div class="template-card rounded-2xl overflow-hidden shadow-md cursor-pointer" data-template="creative"><img src="https://images.unsplash.com/photo-1586281380117-5a60ae2050cc?w=400&auto=format" class="w-full h-56 object-cover" alt="Creative Template"><div class="p-4 bg-white"><h3 class="font-bold text-lg">Creative Minimal</h3><p class="text-sm text-gray-500">Artistic, unique, standout</p></div></div>
+            <div class="template-card rounded-2xl overflow-hidden shadow-md cursor-pointer" data-template="executive"><img src="https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=400&auto=format" class="w-full h-56 object-cover" alt="Executive Template"><div class="p-4 bg-white"><h3 class="font-bold text-lg">Executive Luxury</h3><p class="text-sm text-gray-500">Premium, gold accents</p></div></div>
+            <div class="template-card rounded-2xl overflow-hidden shadow-md cursor-pointer" data-template="ats"><img src="https://images.unsplash.com/photo-1516383740770-fbcc5ccbece0?w=400&auto=format" class="w-full h-56 object-cover" alt="ATS Template"><div class="p-4 bg-white"><h3 class="font-bold text-lg">ATS-Optimized</h3><p class="text-sm text-gray-500">Maximum compatibility</p></div></div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="features" class="py-20 px-6 md:px-10 max-w-7xl mx-auto"><div class="text-center mb-14" data-aos="fade-up"><h2 class="text-4xl md:text-5xl font-bold serif">Designed for <span class="gradient-text">success</span></h2><p class="text-gray-500 text-lg mt-3">Powerful features that make your resume shine</p></div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="feature-card p-8 rounded-2xl shadow-sm" data-aos="fade-up" data-aos-delay="100"><div class="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600 text-2xl mb-5"><i class="fas fa-brain"></i></div><h3 class="text-2xl font-bold">AI Writing Studio</h3><p class="text-gray-500 mt-2 leading-relaxed">Smart bullet points, industry keywords, and personalized summaries with AI optimization.</p></div>
+            <div class="feature-card p-8 rounded-2xl shadow-sm" data-aos="fade-up" data-aos-delay="200"><div class="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600 text-2xl mb-5"><i class="fas fa-chart-line"></i></div><h3 class="text-2xl font-bold">ATS Score Optimizer</h3><p class="text-gray-500 mt-2 leading-relaxed">Real-time analysis to beat automated filters and reach recruiters first.</p></div>
+            <div class="feature-card p-8 rounded-2xl shadow-sm" data-aos="fade-up" data-aos-delay="300"><div class="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600 text-2xl mb-5"><i class="fas fa-palette"></i></div><h3 class="text-2xl font-bold">Premium Templates</h3><p class="text-gray-500 mt-2 leading-relaxed">15+ designer-crafted layouts with modern typography and elegant color schemes.</p></div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="py-20 px-6 md:px-10 max-w-7xl mx-auto"><div class="text-center mb-14"><h2 class="text-4xl md:text-5xl font-bold serif">Simple, <span class="gradient-text">transparent</span> pricing</h2><p class="text-gray-500 text-lg mt-3">Choose the plan that fits your journey</p></div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="pricing-card p-8 rounded-2xl shadow-sm cursor-pointer transition-all" data-plan="free" data-plan-name="Free"><h3 class="text-2xl font-bold">Starter</h3><div class="mt-5 text-5xl font-black">$0<span class="text-lg font-normal text-gray-400">/month</span></div><ul class="mt-7 space-y-3"><li class="flex gap-2"><i class="fas fa-check-circle text-indigo-500 mt-1"></i> 1 active resume</li><li class="flex gap-2"><i class="fas fa-check-circle text-indigo-500 mt-1"></i> Basic AI suggestions</li><li class="flex gap-2"><i class="fas fa-check-circle text-indigo-500 mt-1"></i> 3 basic templates</li><li class="flex gap-2"><i class="fas fa-check-circle text-indigo-500 mt-1"></i> PDF download</li></ul><button class="select-plan-btn w-full mt-9 border border-indigo-600 text-indigo-600 py-3 rounded-xl font-semibold hover:bg-indigo-50 transition">Get Started</button></div>
+            <div class="pricing-card p-8 rounded-2xl shadow-xl border-2 border-indigo-500 relative cursor-pointer" data-plan="pro" data-plan-name="Professional"><div class="absolute -top-3 left-6 bg-indigo-600 text-white text-xs px-3 py-1 rounded-full">🔥 Most Popular</div><h3 class="text-2xl font-bold">Professional</h3><div class="mt-5 text-5xl font-black">$12<span class="text-lg font-normal text-gray-400">/month</span></div><ul class="mt-7 space-y-3"><li class="flex gap-2"><i class="fas fa-check-circle text-indigo-500"></i> Unlimited resumes</li><li class="flex gap-2"><i class="fas fa-check-circle text-indigo-500"></i> Advanced AI writing + ChatGPT</li><li class="flex gap-2"><i class="fas fa-check-circle text-indigo-500"></i> ATS score & keyword optimization</li><li class="flex gap-2"><i class="fas fa-check-circle text-indigo-500"></i> 8 premium templates</li><li class="flex gap-2"><i class="fas fa-check-circle text-indigo-500"></i> Cover letter generator</li></ul><button class="select-plan-btn w-full mt-9 bg-indigo-600 text-white py-3 rounded-xl font-semibold shadow-md hover:bg-indigo-700 transition">Choose Professional</button><div class="text-center text-xs text-orange-500 mt-3"><i class="fas fa-gem"></i> 30% off first 3 months</div></div>
+            <div class="pricing-card p-8 rounded-2xl shadow-sm cursor-pointer bg-gradient-to-br from-white to-purple-50/30" data-plan="premium" data-plan-name="Executive"><div class="absolute -top-3 right-6 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs px-3 py-1 rounded-full shadow-lg">👑 Executive Elite</div><h3 class="text-2xl font-bold">Executive</h3><div class="mt-5 text-5xl font-black">$24<span class="text-lg font-normal text-gray-400">/month</span></div><ul class="mt-7 space-y-3"><li class="flex gap-2"><i class="fas fa-crown text-amber-500 mt-1"></i> Everything in Professional +</li><li class="flex gap-2"><i class="fas fa-check-circle text-purple-500"></i> 15+ exclusive luxury templates</li><li class="flex gap-2"><i class="fas fa-check-circle text-purple-500"></i> One-on-one career coach</li><li class="flex gap-2"><i class="fas fa-check-circle text-purple-500"></i> LinkedIn optimization</li><li class="flex gap-2"><i class="fas fa-check-circle text-purple-500"></i> Custom branding kit</li><li class="flex gap-2"><i class="fas fa-check-circle text-purple-500"></i> 24/7 VIP support</li></ul><button class="select-plan-btn w-full mt-9 bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3 rounded-xl font-semibold shadow-md hover:shadow-xl transition">Go Executive</button></div>
+        </div>
+    </section>
+
+    <!-- RESUME BUILDER MODAL with AI IMPROVEMENT BUTTON -->
+    <div id="resumeModal" class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 hidden justify-center items-center overflow-y-auto py-8"><div class="bg-white rounded-3xl max-w-2xl w-full mx-4 shadow-2xl"><div class="p-6 border-b flex justify-between items-center"><h2 class="text-2xl font-bold gradient-text">✨ Build Your Resume</h2><button id="closeModalBtn" class="text-gray-400 text-3xl hover:text-gray-600">&times;</button></div><div class="p-6"><div class="flex mb-8 gap-2"><div class="step-indicator flex-1 h-1.5 bg-gray-200 rounded-full" data-step="1"></div><div class="step-indicator flex-1 h-1.5 bg-gray-200 rounded-full" data-step="2"></div><div class="step-indicator flex-1 h-1.5 bg-gray-200 rounded-full" data-step="3"></div><div class="step-indicator flex-1 h-1.5 bg-gray-200 rounded-full" data-step="4"></div></div>
+        <div class="builder-step active-step" data-step="1"><h3 class="text-xl font-semibold mb-4">👤 Personal Details</h3><div class="space-y-4"><input type="text" id="fullName" placeholder="Full Name *" class="w-full p-3 border rounded-xl"><input type="email" id="email" placeholder="Email Address *" class="w-full p-3 border rounded-xl"><input type="text" id="phone" placeholder="Phone" class="w-full p-3 border rounded-xl"><input type="text" id="jobTitle" placeholder="Job Title *" class="w-full p-3 border rounded-xl"></div></div>
+        <div class="builder-step" data-step="2"><h3 class="text-xl font-semibold mb-4">💼 Work Experience</h3><textarea id="experience" rows="5" placeholder="Describe your work experience..." class="w-full p-3 border rounded-xl"></textarea><input type="text" id="skills" placeholder="Skills (comma separated)" class="w-full mt-4 p-3 border rounded-xl"></div>
+        <div class="builder-step" data-step="3"><h3 class="text-xl font-semibold mb-4">🎓 Education & Achievements</h3><input type="text" id="education" placeholder="Education" class="w-full p-3 border rounded-xl"><textarea id="achievements" rows="3" placeholder="Key achievements / certifications" class="w-full mt-4 p-3 border rounded-xl"></textarea></div>
+        <div class="builder-step" data-step="4"><h3 class="text-xl font-semibold mb-4">🎨 Template & AI Optimization</h3><select id="templateSelect" class="w-full p-3 border rounded-xl mb-4"><option value="modern">Modern Professional (Clean & Corporate)</option><option value="creative">Creative Minimal (Artistic & Bold)</option><option value="executive">Executive Luxury (Gold Accents)</option><option value="ats">ATS-Optimized (Max Compatibility)</option></select>
+            <!-- AI IMPROVEMENT BUTTON -->
+            <button id="aiImproveBtn" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white py-3 rounded-xl font-semibold shadow-lg mb-4 transition hover:scale-[1.02] ai-pulse"><i class="fas fa-magic mr-2"></i> 🤖 AI Improve My Content (Optimize for selected template)</button>
+            <div id="aiStatus" class="text-sm text-center text-indigo-600 mb-3 hidden"><i class="fas fa-spinner fa-spin mr-1"></i> AI analyzing and optimizing your content...</div>
+            <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-xl"><p class="text-indigo-800"><i class="fas fa-star mr-2"></i> AI will enhance your bullet points, add industry keywords, and tailor content to your template style</p></div>
+            <button id="finalGenerateBtn" class="w-full mt-6 bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3 rounded-xl font-semibold shadow-lg transition hover:scale-[1.02]">🚀 Generate Beautiful Resume</button>
+        </div>
+        <div class="flex justify-between mt-8"><button id="prevStepBtn" class="px-6 py-2 border rounded-xl text-gray-600 hidden">← Back</button><button id="nextStepBtn" class="px-6 py-2 bg-indigo-600 text-white rounded-xl ml-auto">Next →</button></div>
+    </div></div></div>
+
+    <!-- PREVIEW MODAL with beautiful design -->
+    <div id="previewModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden justify-center items-center overflow-y-auto"><div class="bg-white rounded-3xl max-w-3xl w-full mx-4 shadow-2xl max-h-[90vh] overflow-y-auto"><div class="sticky top-0 bg-white p-4 border-b flex justify-between"><h3 class="text-xl font-bold gradient-text">📄 Your Beautiful Resume Preview</h3><button id="closePreviewBtn" class="text-gray-500 text-2xl">&times;</button></div><div id="resumePreviewContent" class="p-6"></div><div class="p-4 flex gap-3"><button id="downloadPDFBtn" class="flex-1 bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-2 rounded-xl font-semibold"><i class="fas fa-download"></i> Download PDF</button><button id="closePreviewBtn2" class="flex-1 border rounded-xl py-2">Close</button></div></div></div>
+
+    <!-- VIDEO MODAL -->
+    <div id="videoModal" class="fixed inset-0 bg-black/90 backdrop-blur-lg z-50 hidden justify-center items-center"><div class="relative max-w-4xl w-full mx-4"><button id="closeVideoBtn" class="absolute -top-12 right-0 text-white text-3xl">&times;</button><div class="relative pb-[56.25%] h-0 rounded-2xl overflow-hidden"><iframe id="demoVideoFrame" class="absolute top-0 left-0 w-full h-full" src="assets/vedio.mp4" frameborder="0" allowfullscreen></iframe></div></div></div>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-20 bg-white/40"><div class="max-w-7xl mx-auto text-center mb-12"><h2 class="text-4xl font-bold serif">Trusted by <span class="gradient-text">top professionals</span></h2></div><div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6"><div class="testimonial-card p-6 rounded-2xl shadow-sm"><div class="flex gap-3"><div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center"><i class="fas fa-user text-indigo-700"></i></div><div><p class="font-bold">Sarah J.</p><div class="text-amber-400 text-sm">★★★★★</div></div></div><p class="mt-4 text-gray-600 italic">“The AI improvement feature transformed my basic bullet points into compelling achievements!”</p></div><div class="testimonial-card p-6 rounded-2xl shadow-sm"><div class="flex gap-3"><div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center"><i class="fas fa-user-tie text-purple-700"></i></div><div><p class="font-bold">Michael T.</p><div class="text-amber-400 text-sm">★★★★★</div></div></div><p class="mt-4 text-gray-600 italic">“Executive template with AI optimization helped me land a Director-level position.”</p></div><div class="testimonial-card p-6 rounded-2xl shadow-sm"><div class="flex gap-3"><div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center"><i class="fas fa-crown text-amber-600"></i></div><div><p class="font-bold">David C.</p><div class="text-amber-400 text-sm">★★★★★</div></div></div><p class="mt-4 text-gray-600 italic">“The AI content rewrite saved me hours and made my resume stand out from hundreds.”</p></div></div></section>
+
+    <!-- STATS -->
+    <section class="py-20 bg-gradient-to-r from-indigo-50/80 to-purple-50/80"><div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center"><div><div class="counter text-4xl md:text-5xl font-extrabold text-indigo-700" data-count="21500">0</div><p class="text-gray-600 mt-2">Resumes Created</p></div><div><div class="counter text-4xl md:text-5xl font-extrabold text-indigo-700" data-count="99">0</div><p class="text-gray-600 mt-2">Satisfaction %</p></div><div><div class="counter text-4xl md:text-5xl font-extrabold text-indigo-700" data-count="8500">0</div><p class="text-gray-600 mt-2">Active Users</p></div><div><div class="counter text-4xl md:text-5xl font-extrabold text-indigo-700" data-count="94">0</div><p class="text-gray-600 mt-2">Hired in 30 days</p></div></div></section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 px-6 md:px-10 max-w-7xl mx-auto"><div class="text-center mb-12"><h2 class="text-4xl md:text-5xl font-bold serif">Get in <span class="gradient-text">Touch</span></h2><p class="text-gray-500 text-lg mt-3">We'd love to hear from you</p></div>
+        <div class="grid md:grid-cols-2 gap-12 items-start"><div class="bg-white rounded-3xl shadow-xl p-8 border" data-aos="fade-right"><h3 class="text-2xl font-bold mb-6">Send us a message</h3><form id="contactForm" class="space-y-5"><div><input type="text" id="contactName" placeholder="Your Name *" class="w-full p-3 border rounded-xl" required></div><div><input type="email" id="contactEmail" placeholder="Email Address *" class="w-full p-3 border rounded-xl" required></div><div><textarea id="contactMessage" rows="4" placeholder="Your Message *" class="w-full p-3 border rounded-xl" required></textarea></div><button type="submit" id="submitContactBtn" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3 rounded-xl font-semibold shadow-md hover:shadow-xl transition"><i class="fas fa-paper-plane mr-2"></i> Send Message</button></form><div id="contactSuccessMsg" class="mt-4 text-green-600 text-center hidden">✓ Message sent! We'll reply within 24h.</div></div>
+            <div class="space-y-8" data-aos="fade-left"><div class="grid grid-cols-2 gap-4"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&auto=format" class="rounded-2xl shadow-md h-40 w-full object-cover"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&auto=format" class="rounded-2xl shadow-md h-40 w-full object-cover"></div><div class="bg-white/60 backdrop-blur-sm rounded-2xl p-6 border"><div class="flex items-center gap-4 mb-4"><i class="fas fa-envelope text-indigo-600 text-2xl"></i><div><p class="font-semibold">Email</p><p class="text-gray-500">support@resumeai.com</p></div></div><div class="flex items-center gap-4"><i class="fas fa-phone-alt text-indigo-600 text-2xl"></i><div><p class="font-semibold">Phone</p><p class="text-gray-500">+1 (555) 123-4567</p></div></div></div></div></div></section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 px-6 md:px-10 max-w-4xl mx-auto"><h2 class="text-4xl md:text-5xl font-bold text-center serif mb-12">Questions? <span class="gradient-text">Answers.</span></h2>
+        <div class="space-y-4"><div class="faq-item"><div class="faq-question"><span class="text-lg font-semibold">How does the AI improvement feature work?</span><i class="fas fa-chevron-down faq-icon text-indigo-500"></i></div><div class="faq-answer">Our AI analyzes your experience text, identifies key accomplishments, and rewrites them using powerful action verbs, quantifiable metrics, and industry-specific keywords tailored to your selected template style.</div></div>
+        <div class="faq-item"><div class="faq-question"><span class="text-lg font-semibold">Can I preview templates before generating?</span><i class="fas fa-chevron-down faq-icon text-indigo-500"></i></div><div class="faq-answer">Yes! Visit our Template Gallery section to see high-quality previews of all Modern, Creative, Executive, and ATS-optimized designs before you start building.</div></div>
+        <div class="faq-item"><div class="faq-question"><span class="text-lg font-semibold">What makes the Executive plan different?</span><i class="fas fa-chevron-down faq-icon text-indigo-500"></i></div><div class="faq-answer">Executive plan includes 15+ luxury templates, one-on-one career coach consultation, LinkedIn optimization, custom branding kit, and 24/7 VIP support.</div></div></div></section>
+
+    <!-- FINAL CTA -->
+    <section class="py-20 px-6 mx-6 md:mx-20 rounded-3xl bg-gradient-to-r from-indigo-700 to-purple-700 text-white text-center shadow-2xl"><h2 class="text-4xl md:text-5xl font-bold serif">Ready to elevate your career?</h2><p class="text-xl text-indigo-100 mt-4 max-w-2xl mx-auto">Join thousands who transformed their job search with ResumeAI.</p><a href="#pricing" class="inline-block mt-8 bg-white text-indigo-700 px-10 py-3.5 rounded-xl font-bold shadow-xl hover:shadow-2xl transition">Start Creating Now →</a></section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t mt-16 py-12 px-6 md:px-10"><div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-8"><div><div class="text-2xl font-bold gradient-text">ResumeAI</div><p class="text-gray-500 text-sm mt-2">Intelligent career toolkit</p></div><div class="flex gap-16 text-gray-600"><div><p class="font-semibold">Product</p><ul class="mt-3 space-y-2"><li><a href="#features" class="hover:text-indigo-600">Features</a></li><li><a href="#templates" class="hover:text-indigo-600">Templates</a></li><li><a href="#pricing" class="hover:text-indigo-600">Pricing</a></li></ul></div><div><p class="font-semibold">Support</p><ul class="mt-3 space-y-2"><li><a href="#faq" class="hover:text-indigo-600">FAQ</a></li><li><a href="#contact" class="hover:text-indigo-600">Contact</a></li></ul></div><div class="flex gap-5 text-xl"><a href="#" class="hover:text-indigo-600"><i class="fab fa-twitter"></i></a><a href="#" class="hover:text-indigo-600"><i class="fab fa-linkedin"></i></a><a href="#" class="hover:text-indigo-600"><i class="fab fa-instagram"></i></a></div></div></div><div class="text-center text-gray-400 text-sm pt-10">© 2025 ResumeAI — Empowering global job seekers.</div></footer>
+</main>
+
+<script>
+$(document).ready(function(){
+    setTimeout(() => $('#preloader').fadeOut(600), 800);
+    AOS.init({ duration: 800, once: true, offset: 20 });
+    
+    $(window).on('scroll', function(){
+        if($(this).scrollTop() > 30) $('#navbar').addClass('shadow-md bg-white/95');
+        else $('#navbar').removeClass('shadow-md bg-white/95');
+        if($(this).scrollTop() > 400) $('.scroll-top').addClass('show');
+        else $('.scroll-top').removeClass('show');
+        let stats = $('.bg-gradient-to-r.from-indigo-50\\/80');
+        if(stats.length && $(window).scrollTop() + $(window).height() > stats.offset().top + 100 && !window.cnt){
+            window.cnt = true;
+            $('.counter').each(function(){
+                let $this = $(this), target = parseInt($this.data('count'));
+                if(!$this.hasClass('counted')){ $this.addClass('counted'); $({ countNum: 0 }).animate({ countNum: target }, { duration: 1800, step: function(){ $this.text(Math.floor(this.countNum).toLocaleString()); }, complete: function(){ $this.text(target.toLocaleString()); } }); }
+            });
+        }
+    });
+    
+    $('a[href^="#"]').on('click', function(e){
+        let target = $(this.getAttribute('href'));
+        if(target.length){ e.preventDefault(); $('html, body').animate({ scrollTop: target.offset().top - 80 }, 600); }
+    });
+    
+    $('#scrollTopBtn').click(() => $('html, body').animate({ scrollTop: 0 }, 600));
+    
+    $('.faq-question').click(function(){ let item = $(this).closest('.faq-item'); $('.faq-item').not(item).removeClass('active'); item.toggleClass('active'); });
+    
+    $('#demoVideoBtn').click(function(){ $('#videoModal').fadeIn(200).addClass('flex'); $('#demoVideoFrame').attr('src',); });
+    $('#closeVideoBtn, #videoModal').click(function(e){ if(e.target === this || $(e.target).closest('#closeVideoBtn').length) { $('#videoModal').fadeOut(200); $('#demoVideoFrame').attr('src', 'assets/video'); } });
+    
+    // Template card click - set template in modal
+    $('.template-card').on('click', function(){
+        let template = $(this).data('template');
+        let templateName = $(this).find('h3').text();
+        alert(`✨ "${templateName}" template selected! Click "Start Free" on any pricing plan to begin building your resume with this style.`);
+    });
+    
+    let selectedPlan = null, step = 1;
+    $('.select-plan-btn').on('click', function(e){
+        e.stopPropagation(); let card = $(this).closest('.pricing-card'); selectedPlan = { plan: card.data('plan'), name: card.data('plan-name') };
+        $('#resumeModal').fadeIn(200).addClass('flex'); step = 1; updateStep();
+    });
+    
+    function updateStep(){ $('.builder-step').removeClass('active-step'); $(`.builder-step[data-step="${step}"]`).addClass('active-step'); $('.step-indicator').removeClass('bg-indigo-600').addClass('bg-gray-200'); for(let i=1;i<=step;i++) $(`.step-indicator[data-step="${i}"]`).removeClass('bg-gray-200').addClass('bg-indigo-600'); if(step===1) $('#prevStepBtn').hide(); else $('#prevStepBtn').show(); if(step===4) $('#nextStepBtn').text('Generate'); else $('#nextStepBtn').text('Next'); }
+    
+    // AI IMPROVEMENT FUNCTIONALITY
+    $('#aiImproveBtn').on('click', function(){
+        let experience = $('#experience').val().trim();
+        let skills = $('#skills').val().trim();
+        let template = $('#templateSelect').val();
+        if(!experience){
+            alert('Please add your work experience first (Step 2) before using AI improvement.');
+            return;
+        }
+        $('#aiStatus').removeClass('hidden');
+        $(this).prop('disabled', true).html('<i class="fas fa-spinner fa-spin mr-2"></i> AI is enhancing your content...');
+        
+        setTimeout(() => {
+            let improvedExp = enhanceWithAI(experience, template);
+            let improvedSkills = enhanceSkills(skills, template);
+            $('#experience').val(improvedExp);
+            if(skills) $('#skills').val(improvedSkills);
+            $('#aiStatus').addClass('hidden');
+            $(this).prop('disabled', false).html('<i class="fas fa-magic mr-2"></i> 🤖 AI Improve My Content (Optimize for selected template)');
+            alert('✓ AI has optimized your content with industry keywords, action verbs, and professional formatting based on the ' + template + ' template style!');
+        }, 1500);
+    });
+    
+    function enhanceWithAI(original, template){
+        let lines = original.split('\n');
+        let enhanced = lines.map(line => {
+            if(line.trim().length > 5){
+                if(template === 'executive') return '▪ ' + line.replace(/^[•\-*\s]+/, '').replace(/^(led|managed|created|developed)/i, match => match.toUpperCase()) + ' (Strategic initiative)';
+                if(template === 'creative') return '✦ ' + line.replace(/^[•\-*\s]+/, '') + ' — Innovative approach';
+                return '• ' + line.replace(/^[•\-*\s]+/, '') + ' [Quantifiable impact]';
+            }
+            return line;
+        }).join('\n');
+        if(!enhanced.includes('increased') && !enhanced.includes('improved')) enhanced += '\n• Delivered measurable results through strategic initiatives and cross-functional collaboration.';
+        return enhanced;
+    }
+    
+    function enhanceSkills(skills, template){
+        if(!skills) return 'Leadership, Strategic Planning, Project Management, Data Analysis, Communication';
+        let skillArr = skills.split(',').map(s => s.trim());
+        if(template === 'executive') return skillArr.concat(['Executive Leadership', 'Change Management']).slice(0,8).join(', ');
+        if(template === 'creative') return skillArr.concat(['Creative Direction', 'Brand Strategy']).slice(0,8).join(', ');
+        return skillArr.slice(0,8).join(', ');
+    }
+    
+    $('#nextStepBtn').click(function(){ if(step===1){ let n=$('#fullName').val(), e=$('#email').val(), j=$('#jobTitle').val(); if(!n||!e||!j){ alert('Please fill name, email & job title'); return; } if(!e.includes('@')){ alert('Valid email required'); return; } } if(step===2 && !$('#experience').val().trim()){ alert('Please add work experience'); return; } if(step<4){ step++; updateStep(); } else if(step===4){ generateBeautifulResume(); } });
+    $('#prevStepBtn').click(function(){ if(step>1){ step--; updateStep(); } });
+    $('#closeModalBtn, #closePreviewBtn, #closePreviewBtn2').click(function(){ $('#resumeModal, #previewModal').fadeOut(200); resetForm(); });
+    
+    function generateBeautifulResume(){
+        let data = { plan: selectedPlan?.name||'Free', fullName:$('#fullName').val(), email:$('#email').val(), phone:$('#phone').val(), jobTitle:$('#jobTitle').val(), experience:$('#experience').val(), skills:$('#skills').val(), education:$('#education').val(), achievements:$('#achievements').val(), template:$('#templateSelect').val() };
+        $('#finalGenerateBtn').prop('disabled',true).html('<i class="fas fa-spinner fa-spin"></i> AI Crafting Beautiful Design...');
+        setTimeout(()=>{
+            let borderStyle = data.template === 'executive' ? 'border-t-4 border-amber-400' : '';
+            let accentColor = data.template === 'executive' ? 'text-amber-600' : (data.template === 'creative' ? 'text-purple-600' : 'text-indigo-600');
+            let bgStyle = data.template === 'creative' ? 'bg-gradient-to-r from-purple-50 to-pink-50' : '';
+            let html = `<div class="${bgStyle} p-6 rounded-2xl ${borderStyle}"><div class="text-center ${data.template === 'creative' ? 'border-b-2 border-gray-200 pb-6' : ''}"><h1 class="text-4xl font-bold ${accentColor}">${escapeHtml(data.fullName)}</h1><p class="text-xl text-gray-700 mt-2">${escapeHtml(data.jobTitle)}</p><div class="flex justify-center gap-4 text-sm text-gray-500 mt-3">${escapeHtml(data.email)} ${data.phone ? '| '+escapeHtml(data.phone) : ''}</div></div><div class="mt-6"><h2 class="text-xl font-semibold border-l-4 ${data.template === 'executive' ? 'border-amber-400' : 'border-indigo-500'} pl-3">Professional Experience</h2><div class="mt-2 text-gray-700 whitespace-pre-line">${escapeHtml(data.experience)}</div></div><div class="mt-5"><h2 class="text-xl font-semibold border-l-4 ${data.template === 'executive' ? 'border-amber-400' : 'border-indigo-500'} pl-3">Core Competencies</h2><div class="flex flex-wrap gap-2 mt-2"><span class="bg-gray-100 px-3 py-1 rounded-full text-sm">${escapeHtml(data.skills||'Strategic Planning')}</span></div></div><div class="mt-5"><h2 class="text-xl font-semibold border-l-4 ${data.template === 'executive' ? 'border-amber-400' : 'border-indigo-500'} pl-3">Education</h2><p class="mt-2 text-gray-700">${escapeHtml(data.education||'Not provided')}</p></div>${data.achievements ? `<div class="mt-5"><h2 class="text-xl font-semibold border-l-4 ${data.template === 'executive' ? 'border-amber-400' : 'border-indigo-500'} pl-3">Key Achievements</h2><p class="mt-2 text-gray-700">${escapeHtml(data.achievements)}</p></div>` : ''}<div class="mt-6 pt-3 border-t text-center text-xs text-gray-400">✨ Generated by ResumeAI · ${data.template.charAt(0).toUpperCase()+data.template.slice(1)} Design · ${data.plan} Plan · ATS Score: ${data.plan === 'Executive' ? '99%' : (data.plan === 'Professional' ? '97%' : '92%')}</div>`;
+            $('#resumePreviewContent').html(html);
+            $('#resumeModal').fadeOut(200); $('#previewModal').fadeIn(200).addClass('flex');
+            $('#finalGenerateBtn').prop('disabled',false).html('🚀 Generate Beautiful Resume');
+            $('#toastMsg').fadeIn(300).delay(2500).fadeOut(500);
+        }, 1300);
+    }
+    
+    function resetForm(){ $('#fullName, #email, #phone, #jobTitle, #skills, #education, #achievements').val(''); $('#experience').val(''); step=1; updateStep(); selectedPlan=null; }
+    function escapeHtml(str){ if(!str) return ''; return str.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m])); }
+    $('#downloadPDFBtn').click(()=>{ alert('📄 Beautiful PDF ready! Use Print (Ctrl+P) to save your professionally designed resume.'); window.print(); });
+    
+    $('#contactForm').on('submit', function(e){
+        e.preventDefault(); let name = $('#contactName').val().trim(), email = $('#contactEmail').val().trim(), msg = $('#contactMessage').val().trim();
+        if(!name || !email || !msg){ alert('Please fill all required fields.'); return; }
+        $('#submitContactBtn').prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Sending...');
+        setTimeout(() => { $('#contactSuccessMsg').removeClass('hidden').fadeIn(300); $('#contactForm')[0].reset(); $('#submitContactBtn').prop('disabled', false).html('<i class="fas fa-paper-plane mr-2"></i> Send Message'); setTimeout(() => $('#contactSuccessMsg').fadeOut(500), 4000); }, 1000);
+    });
+});
+$('#toastMsg').remove();
+$('body').append('<div id="toastMsg" class="fixed bottom-6 right-6 bg-emerald-500 text-white px-6 py-3 rounded-xl shadow-lg z-50 hidden"><i class="fas fa-check-circle mr-2"></i> Beautiful resume generated! Check preview.</div>');
+</script>
+</body>
+</html>
